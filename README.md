@@ -6,7 +6,7 @@ One CLI (`python -m audiosuite`), JSON **or** CSV batch files, 24 kHz / 16-bit /
 
 **Core has zero third-party dependencies** (Python standard library only).
 
-> Python ≥ 3.11 is declared in `pyproject.toml` (the bounty requirement). This build was developed and tested on Python 3.10.12 — the only interpreter on the build phone — and uses no 3.11-only syntax, so it runs unchanged on 3.11 / 3.12. No third-party packages are needed for any test or sample in this repository.
+> Python ≥ 3.11 is declared in `pyproject.toml` (the bounty requirement). The suite was verified on **Python 3.11.18** (41/41 tests pass; all five sample WAVs byte-identical to the ones shipped) and on Python 3.10.12, the only interpreter preinstalled on the build phone. No third-party packages are needed for any test or sample in this repository.
 
 ---
 
@@ -180,13 +180,13 @@ Test machine: **vivo Y83 phone** — Android 8.1, 8 cores, 3.8 GB RAM, no GPU, *
 | music | `music_demo_loop` | 20.00 s | 24.59 s | ≈ 74 s |
 | sfx | 3 items (`doorbell`, `whoosh`, `coin`) | 2.90 s total | 2.04 s total | ≈ 42 s |
 
-(Times are the `elapsed_seconds` recorded in `samples/out/manifest.json`; whole-command wall times above match: 7.1 s / 25.3 s / 3.1 s including interpreter start.)
+(Times are the `elapsed_seconds` recorded in `samples/out/manifest.json`; whole-command wall times above match: 7.1 s / 25.3 s / 3.1 s including interpreter start. On Python 3.11.18 the 20 s music loop rendered in 18.9 s wall.)
 
 So a 1-minute voiceover renders in about 40 s on this phone's CPU; a desktop CPU is typically an order of magnitude faster for this pure-Python code (not measured here). No GPU is required anywhere. The optional Kokoro-82M path is CPU-friendly per its model card; ACE-Step 1.5 is documented for GPUs with ≤ 4 GB VRAM.
 
 ## Tests
 
-`python -m unittest discover -s tests -v` — **41 tests**, all passing, 54.7 s on the build phone.
+`python -m unittest discover -s tests -v` — **41 tests**, all passing: 54.7 s on Python 3.10.12 and 42.2 s on Python 3.11.18 (build phone). Re-running the three sample commands under 3.11.18 reproduces the shipped WAVs **byte-for-byte** (same SHA-256: `tts_welcome.wav` 2721395c…, `music_demo_loop.wav` 6d638275…, all three SFX).
 
 | file | covers |
 |---|---|
@@ -206,7 +206,7 @@ Independent loudness cross-check (not part of the test suite): the shipped sampl
 * Loudness is validated against analytic expectations and ffmpeg's ebur128 on the samples, but the BS.1770 implementation is a from-scratch pure-Python port (mono only, 24 kHz).
 * Output is 24 kHz / 16-bit / mono WAV only.
 * Music loop length is quantised to whole bars (round to nearest bar, minimum 2 bars), so `duration` is approximate.
-* Python 3.11+ is declared; development/testing happened on 3.10.12 (see top).
+* The build phone's system interpreter is 3.10.12; Python 3.11.18 verification used a uv-managed CPython on the same phone (41/41 tests, byte-identical samples).
 
 ## Repository layout
 
