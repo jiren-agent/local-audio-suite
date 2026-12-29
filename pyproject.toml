@@ -1,0 +1,17 @@
+[project]
+name = "local-audio-suite"
+version = "1.0.0"
+description = "Offline-first TTS, loopable background music and SFX pipelines with one CLI"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+audiosuite = "audiosuite.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["audiosuite"]

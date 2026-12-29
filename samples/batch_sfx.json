@@ -1,0 +1,7 @@
+{
+  "items": [
+    {"id": "sfx_doorbell", "kind": "sfx", "prompt": "doorbell ding dong", "duration": 1.5, "seed": 11},
+    {"id": "sfx_whoosh", "kind": "sfx", "prompt": "quick whoosh pass by", "duration": 0.8, "seed": 12},
+    {"id": "sfx_coin", "kind": "sfx", "prompt": "coin pickup reward", "duration": 0.6, "seed": 13}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "id": "tts_welcome",
+      "kind": "tts",
+      "text": "Local Audio Suite. Every sound here was made offline, on a phone, with no network and no licence strings attached.",
+      "voice": "neutral",
+      "seed": 101
+    }
+  ]
+}

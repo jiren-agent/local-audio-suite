@@ -1,0 +1,25 @@
+Exact commands that produced samples/out/*.wav and samples/out/manifest.json
+(working directory: the repository root; Python 3.10.12; zero dependencies)
+
+    python -m audiosuite tts   --batch samples/batch_tts.json   --out-dir samples/out
+    python -m audiosuite music --batch samples/batch_music.json --out-dir samples/out
+    python -m audiosuite sfx   --batch samples/batch_sfx.json   --out-dir samples/out
+
+Verify:
+
+    python -m audiosuite measure samples/out/tts_welcome.wav
+    python -m audiosuite models
+    python -m unittest discover -s tests -v
+
+Mixed CSV example (not part of samples/out):
+
+    python -m audiosuite run --batch samples/batch_mixed.csv --out-dir /tmp/audio-out
+
+Outputs:
+
+    samples/out/tts_welcome.wav      9.305 s   24 kHz 16-bit mono   -14.04 LUFS
+    samples/out/music_demo_loop.wav 20.000 s   24 kHz 16-bit mono   -14.01 LUFS  (seamless loop)
+    samples/out/sfx_doorbell.wav     1.500 s   -14.00 LUFS
+    samples/out/sfx_whoosh.wav       0.800 s   -14.00 LUFS
+    samples/out/sfx_coin.wav         0.600 s   -14.04 LUFS
+    samples/out/manifest.json        5 entries

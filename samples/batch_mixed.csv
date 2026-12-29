@@ -1,0 +1,3 @@
+id,kind,text,prompt,duration,seed,voice,out
+csv_tts_1,tts,The batch CSV format works the same as JSON,,,1,low,csv_tts_1.wav
+csv_sfx_1,sfx,,coin pickup,0.5,2,,csv_sfx_1.wav

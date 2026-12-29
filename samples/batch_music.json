@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "id": "music_demo_loop",
+      "kind": "music",
+      "prompt": "calm 90 bpm warm synth loop for a product demo, background",
+      "duration": 20,
+      "seed": 7
+    }
+  ]
+}
